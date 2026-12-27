@@ -14,13 +14,36 @@ h1{color:#ffe9b8;font-size:32px;line-height:1.3;margin:22px 0 8px}p{margin:0;fon
 .open .door i{transform:perspective(500px) rotateY(-72deg)}
 .bar{width:240px;height:8px;border-radius:9px;background:rgba(255,255,255,.18);margin:22px auto;overflow:hidden}.bar b{display:block;height:100%;width:3%;background:#ffd98a;border-radius:9px;transition:width .9s linear}
 a{display:inline-flex;min-height:48px;align-items:center;color:#ffe9b8;font-weight:700;margin-top:10px;padding:0 14px}
+
+.g{margin:26px auto 0;max-width:320px;padding:16px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.g h2{margin:0 0 4px;font-size:18px;color:#ffe9b8}.g p{font-size:14px}.g form{display:flex;gap:8px;margin-top:12px}
+.g input{flex:1;min-width:0;height:48px;border-radius:12px;border:0;padding:0 12px;font-size:22px;letter-spacing:8px;text-align:center}
+.g button{height:48px;padding:0 16px;border-radius:12px;border:0;background:#ffd98a;color:#2a2350;font-weight:800;font-size:16px}
+.g ol{list-style:none;margin:10px 0 0;padding:0;font-size:16px;line-height:1.9;text-align:left}.g ol b{letter-spacing:4px;margin-right:10px}
+#enter{display:none;width:100%;max-width:320px;height:56px;margin:18px auto 0;border-radius:16px;border:0;background:#ffd98a;color:#2a2350;font-size:19px;font-weight:800}
 </style>
 </head>
-<body><main id="m"><div class="door"><i></i></div><h1 id="t">문 여는 중이에요</h1><p id="s" role="status">불을 켜고 있어요. 보통 30초쯤 걸려요.</p><div class="bar"><b id="b"></b></div><p><a href="../">[광고] 기다리며 겨울밤 상점 구경하기</a></p></main>
+<body><main id="m"><div class="door"><i></i></div><h1 id="t">문 여는 중이에요</h1><p id="s" role="status">불을 켜고 있어요. 보통 30초쯤 걸려요.</p><div class="bar"><b id="b"></b></div><button id="enter" type="button">옆자리 들어가기</button>
+<section class="g" aria-label="오늘의 숫자 야구"><h2>⚾ 기다리며 오늘의 숫자 야구</h2><p id="gh">서로 다른 숫자 3개를 9번 안에 맞혀요. 🟢 자리까지 맞음 · 🟡 숫자만 맞음</p>
+<form id="gf"><input id="gi" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="숫자 3개" placeholder="123" /><button>던지기</button></form><ol id="gl" aria-live="polite"></ol></section>
+<p><a href="../">[광고] 기다리며 겨울밤 상점 구경하기</a></p></main>
 <script>
 // 쉬고 있는 무료 서버를 깨운다. 서버가 답하면 그림이 열리고, 그때 자동으로 들어간다.
 var SITE='https://yeopjari.onrender.com/',t0=Date.now(),done=false,$=function(i){return document.getElementById(i)};
-function go(){if(done)return;done=true;$('t').textContent='열렸어요!';$('s').textContent='들어갈게요.';$('b').style.width='100%';$('m').className='open';setTimeout(function(){location.replace(SITE+location.search)},Date.now()-t0<1500?250:900)}
+var playing=false;function enter(){location.replace(SITE+location.search)}
+function go(){if(done)return;done=true;if(playing){$('t').textContent='열렸어요!';$('s').textContent='하던 게임을 마저 해도 되고, 바로 들어가도 돼요.';$('b').style.width='100%';$('m').className='open';$('enter').style.display='block';return}$('t').textContent='열렸어요!';$('s').textContent='들어갈게요.';$('b').style.width='100%';$('m').className='open';setTimeout(function(){location.replace(SITE+location.search)},Date.now()-t0<1500?250:900)}
 function knock(){if(done)return;var i=new Image(),end=false,next=function(){if(!end){end=true;setTimeout(knock,2500)}};i.onload=function(){end=true;go()};i.onerror=next;setTimeout(next,45000);i.src=SITE+'favicon.png?k='+Date.now()}
-setInterval(function(){if(done)return;var s=(Date.now()-t0)/1000;$('b').style.width=Math.min(94,3+91*(1-Math.exp(-s/22)))+'%';if(s>75)$('s').textContent='오늘은 조금 오래 걸리네요. 열리면 바로 들어갈게요.'},900);knock();
+setInterval(function(){if(done)return;var s=(Date.now()-t0)/1000;$('b').style.width=Math.min(94,3+91*(1-Math.exp(-s/22)))+'%';if(s>75)$('s').textContent='오늘은 조금 오래 걸리네요. 열리면 바로 들어갈게요.'},900);knock();$('enter').onclick=enter;
+// 오늘의 숫자 야구: 옆자리 안의 문제와 같은 답 (한국 날짜마다 하나)
+(function(){var day=new Date(Date.now()+9*36e5).toISOString().slice(0,10),h=2166136261,k='yeopjari:'+day,i;for(i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),16777619)>>>0;
+function nx(){h=Math.imul(h^(h>>>15),2246822507)>>>0;h=Math.imul(h^(h>>>13),3266489909)>>>0;return(h^=h>>>16)>>>0}
+var d='0123456789'.split('');for(i=9;i>0;i--){var j=nx()%(i+1),x=d[i];d[i]=d[j];d[j]=x}var secret=d.slice(0,3).join(''),n=0,over=false;
+function rep(c,t){var o='';while(t-->0)o+=c;return o}
+$('gi').oninput=function(){playing=!over};
+$('gf').onsubmit=function(e){e.preventDefault();if(over)return;var g=$('gi').value.replace(/\D/g,'');
+if(g.length!==3||g[0]===g[1]||g[0]===g[2]||g[1]===g[2]){$('gh').textContent='서로 다른 숫자 3개를 넣어 주세요.';return}
+playing=true;n++;var st=0,b=0;for(var q=0;q<3;q++){if(g[q]===secret[q])st++;else if(secret.indexOf(g[q])>=0)b++}
+var li=document.createElement('li'),bb=document.createElement('b');bb.textContent=g;li.appendChild(bb);li.appendChild(document.createTextNode(rep('🟢',st)+rep('🟡',b)+rep('⚪',3-st-b)));$('gl').appendChild(li);$('gi').value='';
+if(st===3||n>=9){over=true;playing=false;$('gh').textContent=st===3?n+'번 만에 맞혔어요! 옆자리 안에서는 친구와 기록을 겨룰 수 있어요.':'아쉬워요. 답은 '+secret+'였어요. 내일 새 문제가 와요.';$('gf').style.display='none';if(done)$('s').textContent='이제 들어가 볼까요?'}
+else $('gh').textContent=(9-n)+'번 남았어요.'}})();
 </script></body></html>
