@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//yeopjari//popup//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:countdown-2027@yeopjari-popup
+DTSTAMP:20261230T000000Z
+DTSTART:20261231T145500Z
+DTEND:20261231T150500Z
+SUMMARY:새해 카운트다운 - 겨울밤 집콕 상점
+DESCRIPTION:12시가 되면 골목 위로 불꽃이 쏟아져요.\n https
+ ://chho97.github.io/yeopjari-popup/
+URL:https://chho97.github.io/yeopjari-popup/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:새해 카운트다운 5분 전이에요
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
