@@ -34,7 +34,10 @@ var SITE='https://yeopjari.onrender.com/',t0=Date.now(),done=false,$=function(i)
 var playing=false;function enter(){location.replace(SITE+location.search)}
 function go(){if(done)return;done=true;if(playing){$('t').textContent='열렸어요!';$('s').textContent='하던 게임을 마저 해도 되고, 바로 들어가도 돼요.';$('b').style.width='100%';$('m').className='open';$('enter').style.display='block';return}$('t').textContent='열렸어요!';$('s').textContent='들어갈게요.';$('b').style.width='100%';$('m').className='open';setTimeout(function(){location.replace(SITE+location.search)},Date.now()-t0<1500?250:900)}
 function knock(){if(done)return;var i=new Image(),end=false,next=function(){if(!end){end=true;setTimeout(knock,2500)}};i.onload=function(){end=true;go()};i.onerror=next;setTimeout(next,45000);i.src=SITE+'favicon.png?k='+Date.now()}
-setInterval(function(){if(done)return;var s=(Date.now()-t0)/1000;$('b').style.width=Math.min(94,3+91*(1-Math.exp(-s/22)))+'%';if(s>200){$('t').textContent='잠시 쉬는 중이에요';$('s').textContent='지금은 문을 여는 데 문제가 있어 고치고 있어요. 조금 뒤에 다시 와 주세요. 열리면 바로 들어갈게요.'}else if(s>75)$('s').textContent='오늘은 조금 오래 걸리네요. 열리면 바로 들어갈게요.'},900);knock();$('enter').onclick=enter;
+// 쉬는 때를 미리 알면 바로 알린다 (이 시각이 지나면 저절로 평소처럼). 그사이에도 문은 계속 두드려서 일찍 열리면 들어간다
+var REST=Date.UTC(2027,0,1,1,0),resting=Date.now()<REST;
+if(resting){$('t').textContent='새해 아침에 다시 열어요';$('s').textContent='지금은 쉬는 중이에요. 1월 1일 아침에 문을 열고, 새해 첫 모임은 그날 밤 10시예요.';document.querySelector('.bar').style.display='none';document.title='옆자리 · 1월 1일에 다시 열어요'}
+setInterval(function(){if(done||resting)return;var s=(Date.now()-t0)/1000;$('b').style.width=Math.min(94,3+91*(1-Math.exp(-s/22)))+'%';if(s>200){$('t').textContent='잠시 쉬는 중이에요';$('s').textContent='지금은 문을 여는 데 문제가 있어 고치고 있어요. 조금 뒤에 다시 와 주세요. 열리면 바로 들어갈게요.'}else if(s>75)$('s').textContent='오늘은 조금 오래 걸리네요. 열리면 바로 들어갈게요.'},900);knock();$('enter').onclick=enter;
 // 오늘의 숫자 야구: 옆자리 안의 문제와 같은 답 (한국 날짜마다 하나)
 (function(){var day=new Date(Date.now()+9*36e5).toISOString().slice(0,10),h=2166136261,k='yeopjari:'+day,i;for(i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),16777619)>>>0;
 function nx(){h=Math.imul(h^(h>>>15),2246822507)>>>0;h=Math.imul(h^(h>>>13),3266489909)>>>0;return(h^=h>>>16)>>>0}
